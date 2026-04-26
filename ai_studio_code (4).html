@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choco & Sweets | Gourmet Delights</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-choco: #3a1f1f;
+            --milk-choco: #633923;
+            --caramel: #d9a066;
+            --cream: #fffaf5;
+            --accent: #8b4513;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: rgba(58, 31, 31, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--caramel);
+        }
+
+        /* HERO SECTION */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: var(--caramel);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b87f4c;
+            transform: scale(1.05);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dark-choco);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--caramel);
+            margin: 15px auto;
+        }
+
+        /* GRID & CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover img {
+            scale: 1.05;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: var(--dark-choco);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* NEWSLETTER/CONTACT */
+        .newsletter {
+            background: var(--dark-choco);
+            color: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 40px;
+        }
+
+        .newsletter input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #251313;
+            color: #d9a066;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.2rem;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; }
+            nav ul li { margin: 0 10px; }
+            header { height: 50vh; }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#" class="logo">🍫 Choco & Sweets</a>
+    <ul>
+        <li><a href="#chocolate">Chocolate</a></li>
+        <li><a href="#sweets">Sweets</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>Pure Sweet Perfection</h1>
+    <p>Handcrafted chocolates and pastries delivered to your door.</p>
+    <a href="#chocolate" class="btn">Explore the Collection</a>
+</header>
+
+<section id="chocolate">
+    <h2>Chocolate Varieties</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582176604856-e824b4736522" alt="Dark Chocolate">
+            <div class="card-content">
+                <h3>Dark Chocolate</h3>
+                <p>70% Cocoa sourced from the finest Belgian beans for a rich experience.</p>
+                <span style="color:var(--caramel); font-weight:bold;">$8.99</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2" alt="Milk Chocolate">
+            <div class="card-content">
+                <h3>Milk Chocolate</h3>
+                <p>Silky smooth and creamy chocolate made with organic Alpine milk.</p>
+                <span style="color:var(--caramel); font-weight:bold;">$7.49</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60" alt="White Chocolate">
+            <div class="card-content">
+                <h3>White Chocolate</h3>
+                <p>Sweet and buttery cocoa-butter bars infused with Madagascan vanilla.</p>
+                <span style="color:var(--caramel); font-weight:bold;">$7.99</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sweets" style="background-color: #fdf2e9;">
+    <h2>Popular Sweets</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Cakes">
+            <div class="card-content">
+                <h3>Artisan Cakes</h3>
+                <p>Soft layered sponges for those extra special celebrations.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b" alt="Donuts">
+            <div class="card-content">
+                <h3>Gourmet Donuts</h3>
+                <p>Light, fluffy, and glazed with our signature chocolate sauce.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1548365328-9f547fb0953d" alt="Macarons">
+            <div class="card-content">
+                <h3>French Macarons</h3>
+                <p>Delicate almond shells with a smooth ganache filling.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>Why Choose Us?</h2>
+    <p style="max-width:800px; margin:auto; font-size:1.1rem; color: #555;">
+        Since 2026, we've been dedicated to the art of confectionery. We use only 100% ethically sourced cocoa and natural ingredients to ensure that every bite is a moment of pure joy.
+    </p>
+    
+    <div class="newsletter" id="contact">
+        <h3>Join the Sweet List</h3>
+        <p>Get 10% off your first order and stay updated on seasonal flavors!</p>
+        <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="social-icons">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+    </div>
+    <p>&copy; 2026 Choco & Sweets Confectionery. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
